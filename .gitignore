@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual Environment
+venv/
+.env
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Docker
+mysql-data/
