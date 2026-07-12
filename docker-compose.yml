@@ -15,6 +15,11 @@ services:
     volumes:
       - mysql-data:/var/lib/mysql
 
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p sathvika9490"]
+      timeout: 20s
+      retries: 10
+
 
   backend:
     build: ./backend
@@ -24,7 +29,8 @@ services:
       - "5001:5000"
 
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
 
 
   frontend:
@@ -39,5 +45,4 @@ services:
 
 
 volumes:
-
   mysql-data:
