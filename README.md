@@ -1,463 +1,279 @@
 # Employee Management System - DevOps Project
 
-A full-stack Employee Management System built and deployed using modern DevOps practices.
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![GitHub
+Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-success)
+![Python](https://img.shields.io/badge/Python-Flask-yellow)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-The project demonstrates containerization, CI/CD automation, Docker networking, database integration, and Docker image publishing.
+## Overview
 
----
+A full-stack **Employee Management System** built using **Flask, MySQL,
+Docker, Docker Compose, GitHub Actions, and Docker Hub** to demonstrate
+modern DevOps practices.
 
-# Project Architecture
+### Key Features
 
-```
+-   User Authentication
+-   Employee Management
+-   Leave Management
+-   REST APIs
+-   Dockerized Frontend, Backend, and Database
+-   Docker Compose Orchestration
+-   GitHub Actions CI Pipeline
+-   Automatic Docker Hub Image Publishing
+-   Persistent MySQL Storage
+
+------------------------------------------------------------------------
+
+## Architecture
+
+``` text
 Developer
     |
-    ↓
-Git Repository
+    v
+Git
     |
-    ↓
-GitHub Actions CI/CD
+    v
+GitHub
     |
-    ↓
+    v
+GitHub Actions
+    |
+    +--> Build Backend Image
+    |
+    +--> Build Frontend Image
+    |
+    +--> Push Images to Docker Hub
+    |
+    v
 Docker Hub
-    |
-    ↓
-Docker Compose
-    |
- ┌───────────────┐
- │               │
- ↓               ↓
 
-Frontend       Backend
-Nginx          Flask
-               |
-               ↓
-             MySQL
+Local Deployment
+----------------
+docker compose up --build
 
++---------------------+
+|     Frontend        |
+|     Nginx           |
++----------+----------+
+           |
+           v
++---------------------+
+| Flask Backend       |
++----------+----------+
+           |
+           v
++---------------------+
+| MySQL 8 Database    |
++---------------------+
 ```
 
----
+------------------------------------------------------------------------
 
-# Tech Stack
+## Tech Stack
 
-## Frontend
+### Frontend
 
-- HTML
-- CSS
-- JavaScript
-- Nginx
+-   HTML
+-   CSS
+-   JavaScript
+-   Nginx
 
-## Backend
+### Backend
 
-- Python
-- Flask
-- Flask-CORS
-- mysql-connector-python
+-   Python
+-   Flask
+-   Flask-CORS
+-   mysql-connector-python
 
-## Database
+### Database
 
-- MySQL 8
+-   MySQL 8
 
-## DevOps Tools
+### DevOps
 
-- Git
-- GitHub
-- Docker
-- Docker Compose
-- GitHub Actions
-- Docker Hub
+-   Git
+-   GitHub
+-   Docker
+-   Docker Compose
+-   GitHub Actions
+-   Docker Hub
 
----
+------------------------------------------------------------------------
 
-# Project Structure
+## Project Structure
 
-```
+``` text
 employee-management/
-
-│
 ├── backend/
 │   ├── app.py
 │   ├── routes.py
 │   ├── database.py
 │   ├── requirements.txt
 │   └── Dockerfile
-│
 ├── frontend/
 │   ├── index.html
 │   ├── login.html
 │   ├── dashboard.html
 │   ├── employees.html
 │   ├── leave.html
+│   ├── leave_history.html
+│   ├── add_employee.html
 │   ├── css/
 │   ├── js/
 │   └── Dockerfile
-│
 ├── employee_management.sql
 ├── docker-compose.yml
-│
+├── README.md
 └── .github/
     └── workflows/
         └── docker.yml
-
 ```
 
----
+------------------------------------------------------------------------
 
-# Features
+## REST APIs
 
-## Authentication
+  Method   Endpoint       Description
+  -------- -------------- ---------------------
+  POST     `/login`       Login
+  GET      `/employees`   View employees
+  POST     `/employees`   Add employee
+  GET      `/leave`       View leave requests
+  POST     `/leave`       Apply leave
 
-- User login
-- Admin authentication
-- MySQL-based validation
+------------------------------------------------------------------------
 
-API:
+## Docker
 
-```
-POST /login
-```
+### Build & Run
 
----
-
-## Employee Management
-
-Features:
-
-- Add employee
-- View employees
-
-APIs:
-
-```
-POST /employees
-
-GET /employees
-```
-
----
-
-## Leave Management
-
-Features:
-
-- Apply leave
-- View leave history
-
-APIs:
-
-```
-POST /leave
-
-GET /leave
-```
-
----
-
-# Docker Implementation
-
-The application uses three containers:
-
-## Frontend Container
-
-Technology:
-
-```
-Nginx Alpine
-```
-
-Purpose:
-
-- Serves HTML, CSS, JavaScript files
-
-Port:
-
-```
-8080:80
-```
-
----
-
-## Backend Container
-
-Technology:
-
-```
-Python Flask
-```
-
-Purpose:
-
-- Provides REST APIs
-- Handles business logic
-- Communicates with MySQL
-
-Port:
-
-```
-5001:5000
-```
-
----
-
-## Database Container
-
-Technology:
-
-```
-MySQL 8
-```
-
-Purpose:
-
-- Stores employee data
-- Handles authentication data
-
-Port:
-
-```
-3306:3306
-```
-
----
-
-# Docker Compose
-
-The complete application can be started using:
-
-```bash
+``` bash
 docker compose up --build
 ```
 
-Docker Compose automatically:
+### Stop
 
-- Creates containers
-- Creates network
-- Connects services
-- Starts database and application
+``` bash
+docker compose down
+```
 
----
+------------------------------------------------------------------------
 
-# Container Communication
+## Container Networking
 
-Backend connects to MySQL using Docker service name:
+The backend connects to MySQL using the Docker service name:
 
-```python
+``` python
 host="mysql"
 ```
 
-Instead of:
+instead of `localhost`, leveraging Docker Compose networking.
 
-```python
-host="localhost"
-```
+------------------------------------------------------------------------
 
-Docker Compose creates an internal network where services communicate using service names.
+## Persistent Storage
 
----
-
-# Data Persistence
-
-MySQL data is stored using Docker volumes:
-
-```yaml
+``` yaml
 volumes:
   - mysql-data:/var/lib/mysql
 ```
 
-This ensures database data remains available even if containers are recreated.
+------------------------------------------------------------------------
 
----
+## GitHub Actions CI/CD
 
-# CI/CD Pipeline
+On every push to `main`:
 
-Implemented using GitHub Actions.
+1.  Checkout repository
+2.  Build backend image
+3.  Build frontend image
+4.  Login to Docker Hub
+5.  Push Docker images
+6.  Validate Docker Compose
 
-Workflow:
+------------------------------------------------------------------------
 
-```
-Git Push
+## Docker Hub Images
 
-    ↓
+-   `sathvikaartham/employee-management-backend`
+-   `sathvikaartham/employee-management-frontend`
 
-GitHub Actions
+------------------------------------------------------------------------
 
-    ↓
+## Run Locally
 
-Build Docker Images
-
-    ↓
-
-Login to Docker Hub
-
-    ↓
-
-Push Images
-
-    ↓
-
-Validate Docker Compose
-
-```
-
----
-
-# Docker Hub Images
-
-Images are automatically published to Docker Hub:
-
-Backend:
-
-```
-sathvikaartham/employee-management-backend
-```
-
-Frontend:
-
-```
-sathvikaartham/employee-management-frontend
-```
-
----
-
-# Running the Application Locally
-
-Clone repository:
-
-```bash
+``` bash
 git clone https://github.com/sathvikaartham/employee-management.git
-```
-
-Navigate:
-
-```bash
 cd employee-management
-```
-
-Start application:
-
-```bash
 docker compose up --build
 ```
 
-Application URLs:
-
 Frontend:
 
-```
-http://localhost:8080
-```
+    http://localhost:8080
 
 Backend:
 
-```
-http://localhost:5001
-```
+    http://localhost:5001
 
----
+------------------------------------------------------------------------
 
-# Testing APIs
+## Sample Login
 
-## Login
-
-```bash
+``` bash
 curl -X POST http://localhost:5001/login \
 -H "Content-Type: application/json" \
 -d '{"email":"sathvika@gmail.com","password":"123456"}'
 ```
 
----
+------------------------------------------------------------------------
 
-# Problems Faced and Solutions
+## Challenges Solved
 
-## Frontend Blank Screen
+-   Fixed frontend blank screen
+-   Resolved Flask connectivity issues
+-   Imported MySQL schema into Docker database
+-   Fixed Docker networking (`mysql` service hostname)
+-   Added MySQL health checks
+-   Automated Docker image publishing
 
-Problem:
+------------------------------------------------------------------------
 
-Frontend container started but page was empty.
+## DevOps Skills Demonstrated
 
-Solution:
+-   Git & GitHub
+-   Docker
+-   Docker Compose
+-   Container Networking
+-   Persistent Volumes
+-   MySQL Integration
+-   GitHub Actions CI
+-   Docker Hub Registry
+-   Image Publishing Automation
 
-- Fixed frontend files
-- Rebuilt Docker image
+------------------------------------------------------------------------
 
----
+## Future Enhancements
 
-## Backend Connection Failure
+-   Continuous Deployment (AWS EC2)
+-   HTTPS with Nginx
+-   Reverse Proxy
+-   Kubernetes
+-   Monitoring (Prometheus/Grafana)
 
-Problem:
+------------------------------------------------------------------------
 
-Frontend could not communicate with Flask.
+## Author
 
-Solution:
+**Sathvika Artham**
 
-- Verified ports
-- Fixed backend URL configuration
+GitHub: https://github.com/sathvikaartham
 
----
+------------------------------------------------------------------------
 
-## MySQL Tables Missing
+## License
 
-Problem:
-
-```
-Table employee_management.users doesn't exist
-```
-
-Solution:
-
-Imported SQL schema into MySQL container.
-
----
-
-## MySQL Container Connection
-
-Problem:
-
-Incorrect database host.
-
-Solution:
-
-Changed:
-
-```
-localhost
-```
-
-to:
-
-```
-mysql
-```
-
-because of Docker networking.
-
----
-
-# DevOps Skills Demonstrated
-
-✅ Git workflow  
-✅ GitHub repository management  
-✅ Docker containerization  
-✅ Docker Compose orchestration  
-✅ Container networking  
-✅ Database persistence  
-✅ CI pipeline automation  
-✅ Docker Hub image publishing  
-
----
-
-# Future Improvements
-
-- Deploy on AWS EC2
-- Add Continuous Deployment
-- Add HTTPS using Nginx
-- Add monitoring
-- Add Kubernetes deployment
-- Add image version tagging
-
----
-
-# Author
-
-Sathvika
-
-Employee Management System - DevOps Project
+This project is licensed under the MIT License.
